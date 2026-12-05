@@ -4,7 +4,7 @@
 
 一个 Claude Code skill：把英文文献翻译成中文 Word，并尽量保持图表结构、把图内英文汉化。
 
-> 状态：v0.3.0 公开测试版。已在文字版英文 PDF、matplotlib 统计图、Word 模板上完整实测；扫描版与复杂模板尚未覆盖。
+> 状态：v0.4.0 公开测试版。已在文字版英文 PDF、matplotlib 统计图、Word 模板上完整实测；扫描版与复杂模板尚未覆盖。
 
 它不是“PDF 一键翻译器”，而是一套可检查、可追溯的工作流：盘点 → 预读 → 术语 → 正文 → 图表 → 成稿 → 自查 → 交付。
 
@@ -12,7 +12,7 @@
 
 - 文字版 PDF / DOCX 的正文翻译，按指定模板输出 `.docx`
 - 图内文字汉化：标题、坐标轴、图例、子图题；保留坐标、数据和显著性标记
-- 原生 Word 三线表、表注、固定列宽、单元格换行
+- 原生 Word 表格（三线表 / 网格线）、表注、固定列宽、单元格换行
 - 公式转原生 OMML（需要 pandoc）
 - 文末附英文参考文献（不翻译）
 - 存疑清单：每条写位置、原文、译法、依据、备选、**建议**
@@ -99,7 +99,9 @@ python scripts/figure_localize.py plan.json
 python scripts/build_docx.py specs/paper1.json
 ```
 
-最小示例见 `examples/spec-minimal.json`。支持块类型：
+最小示例见 `examples/spec-minimal.json`。`config` 是**必填**的格式清单，没有内置默认；缺项会直接报错并列出缺哪些。格式必须来自模板、用户明确要求，或经用户确认的我方方案。
+
+支持块类型：
 
 `title / authors / heading / paragraph / abstract / keywords / figure / table / note / equation / reference / source / pagebreak`
 
@@ -125,6 +127,7 @@ python -m unittest discover -s tests -v
 - **参考文献**：英文原样附在文末，不翻译。
 - **存疑**：默认不标红；统一进清单，每条写“我的建议”。
 - **图表**：图不能降级成文字，表不能贴图；坐标、图例、刻度、显著性标记必须完整。
+- **格式**：必须有出处（模板 / 用户要求 / 我方提案经确认）；不静默套默认，没确认不出 Word 成稿。
 
 ## 已知限制
 
@@ -132,6 +135,7 @@ python -m unittest discover -s tests -v
 - 扫描版、矢量图文字、复杂合并单元格未充分验证
 - 图例/坐标仍需按 `probe_figure.py` 的量测结果手工填写 plan
 - 公式字号跟随正文；模板要求不同字号时需自行调整
+- 表格线只支持 `three_line` / `grid` 两种；.docx 模板由使用者读成 `config`，脚本不直接解析模板文件
 
 ## License
 

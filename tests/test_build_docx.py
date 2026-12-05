@@ -15,14 +15,37 @@ from docx import Document  # noqa: E402
 
 SPEC = {
     "config": {
-        "header": "测试页眉",
-        "page_start": 1,
+        "page_width_cm": 21.0,
+        "page_height_cm": 29.7,
+        "margin_tb": 2.54,
+        "margin_lr": 3.0,
         "body_east": "宋体",
         "body_ascii": "Times New Roman",
         "body_size": 12,
         "line_spacing": 1.0,
+        "first_line_indent_chars": 2,
+        "heading_east": "黑体",
+        "heading_bold": True,
+        "h1_size": 14,
+        "h2_size": 12,
+        "h3_size": 12,
         "title_size": 18,
+        "title_bold": True,
         "author_size": 14,
+        "author_bold": False,
+        "header": "测试页眉",
+        "header_size": 10.5,
+        "footer_size": 10.5,
+        "page_start": 1,
+        "table_style": "three_line",
+        "table_size": 10,
+        "table_header_bold": True,
+        "figure_width_cm": 15.0,
+        "caption_size": 10.5,
+        "caption_bold": True,
+        "note_size": 10.5,
+        "reference_size": 10.5,
+        "reference_hang_cm": 0.74,
     },
     "meta": {"title": "示例标题", "authors": "Author A", "affiliations": "（单位）"},
     "blocks": [
@@ -74,6 +97,13 @@ class TestBuildDocx(unittest.TestCase):
         left_p = next(p for p in doc.paragraphs if p.text.startswith("左对齐段落"))
         fli = left_p.paragraph_format.first_line_indent
         self.assertTrue(fli is None or fli.cm == 0)
+
+    def test_missing_format_key_raises(self):
+        spec = copy.deepcopy(SPEC)
+        del spec["config"]["body_size"]
+        with self.assertRaises(ValueError) as ctx:
+            build_docx.build(spec)
+        self.assertIn("body_size", str(ctx.exception))
 
     def test_equation_omml_if_pandoc(self):
         try:
