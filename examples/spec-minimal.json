@@ -1,0 +1,39 @@
+{
+  "out": "example-output.docx",
+  "config": {
+    "header": "毕业设计题目（文献翻译）",
+    "page_start": 1,
+    "body_east": "宋体",
+    "body_ascii": "Times New Roman",
+    "body_size": 12,
+    "line_spacing": 1.0,
+    "title_size": 18,
+    "author_size": 14,
+    "h1_size": 14,
+    "h2_size": 12,
+    "h3_size": 12,
+    "margin_tb": 2.54,
+    "margin_lr": 3.0
+  },
+  "meta": {
+    "title": "示例译文标题",
+    "authors": "Author A, Author B",
+    "affiliations": "（单位译名）"
+  },
+  "blocks": [
+    {"type": "abstract", "label": "背景：", "text": "这里是摘要示例。"},
+    {"type": "keywords", "text": "关键词1；关键词2"},
+    {"type": "heading", "level": 1, "text": "1 引言"},
+    {"type": "paragraph", "text": "正文段落示例，中英文之间不加半角空格。"},
+    {"type": "equation", "latex": "\\mathrm{Sen}=\\frac{TP}{TP+FN}", "number": "（1）"},
+    {"type": "table", "caption": "表1 分组信息",
+     "header": ["因素", "指标", "组1", "组2"],
+     "rows": [["因素A", "N", "25", "25"],
+              ["", "长标签\n（第二行）", "9/16", "14/11"]],
+     "widths_cm": [2.5, 4.2, 3.0, 3.0]},
+    {"type": "note", "text": "注：N为样本量。"},
+    {"type": "reference", "heading": "参考文献",
+     "items": ["Author A, Author B. Title of the paper[J]. Journal Name, 2022, 1: 1-10."]},
+    {"type": "source", "text": "本文译自：Author A, Author B. Title of the paper[J]. Journal Name, 2022, 1: 1-10."}
+  ]
+}
