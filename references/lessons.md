@@ -1,6 +1,6 @@
 # 实测记录（v0.2）
 
-第一篇实测：Blanco-Díaz et al., J. Neurosci. Methods 2022（9 页，8 图 2 表，5 个公式，32 条参考文献）。
+实测案例：Blanco-Díaz et al., J. Neurosci. Methods 2022（9 页，8 图 2 表，5 个公式，32 条参考文献）。
 
 ## 已验证（2026-12-05）
 

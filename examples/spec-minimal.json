@@ -1,7 +1,7 @@
 {
   "out": "example-output.docx",
   "config": {
-    "header": "毕业设计题目（文献翻译）",
+    "header": "论文标题（文献翻译）",
     "page_start": 1,
     "body_east": "宋体",
     "body_ascii": "Times New Roman",
