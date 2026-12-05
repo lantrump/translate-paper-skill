@@ -1,6 +1,10 @@
 # translate-paper
 
+[![tests](https://github.com/lantrump/translate-paper-skill/actions/workflows/tests.yml/badge.svg)](https://github.com/lantrump/translate-paper-skill/actions/workflows/tests.yml)
+
 一个 Claude Code skill：把英文文献翻译成中文 Word，并尽量保持图表结构、把图内英文汉化。
+
+> 状态：v0.3.0 公开测试版。已在文字版英文 PDF、matplotlib 统计图、Word 模板上完整实测；扫描版与复杂模板尚未覆盖。
 
 它不是“PDF 一键翻译器”，而是一套可检查、可追溯的工作流：盘点 → 预读 → 术语 → 正文 → 图表 → 成稿 → 自查 → 交付。
 
@@ -55,10 +59,12 @@ pip install -r requirements-ocr.txt
 
 ```bash
 # macOS / Linux
-git clone <repo-url> ~/.claude/skills/translate-paper
+git clone https://github.com/lantrump/translate-paper-skill.git \
+  ~/.claude/skills/translate-paper
 
 # Windows (PowerShell)
-git clone <repo-url> "$env:USERPROFILE\.claude\skills\translate-paper"
+git clone https://github.com/lantrump/translate-paper-skill.git `
+  "$env:USERPROFILE\.claude\skills\translate-paper"
 ```
 
 之后在 Claude Code 里说“翻译这篇文献 / 把图里的英文也翻译”，会匹配到本 skill。
